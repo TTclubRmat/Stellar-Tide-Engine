@@ -20,7 +20,7 @@ try {
         $id="v5_$($minor)_001"
         $dir="out/Engines/5.$minor"
         New-Item -ItemType Directory -Force "$dir/Models/$id/cpu","$dir/licenses" | Out-Null
-        Copy-Item "build/Stellar Tide Engine 5.$minor.exe",build/slide4.db,README.md,NOTICE.md -Destination $dir -Force
+        Copy-Item "build/Stellar Tide Engine 5.$minor.exe",build/slide4.db,README.md,README.en.md,NOTICE.md -Destination $dir -Force
         Copy-Item LICENSE "$dir/licenses/AGPL-3.0-only.txt" -Force
         Copy-Item weights/LICENSE "$dir/licenses/Apache-2.0.txt" -Force
         Copy-Item src/vendor/LICENSE.MIT "$dir/licenses/nlohmann-json-MIT.txt" -Force

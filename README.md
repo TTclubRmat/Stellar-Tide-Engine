@@ -1,17 +1,19 @@
 # Stellar Tide Engine
 
-**A local sliding-tile puzzle solver for Windows x64.** C++20 · AVX2 · Direct3D 11 · [USPI 1.0](https://github.com/TTclubRmat/USPI)
+**简体中文** · [English](README.en.md)
 
-数字华容道求解引擎。提供 5.5 主版本、5.4 兼容版本及独立的 5.5 推理权重包。可由 [S.T Puzzle Solver](https://github.com/TTclubRmat/ST-Puzzle-Solver) 或其他 USPI 客户端驱动，不需要联网。
+**Windows x64 本地求解引擎** · C++20 · AVX2 · Direct3D 11 · [USPI 1.0](https://github.com/TTclubRmat/USPI)
 
-[下载引擎和权重](https://github.com/TTclubRmat/Stellar-Tide-Engine/releases/tag/v5.5.0) · [算法说明](docs/algorithms.md) · [权重与文件格式](weights/README.md) · [English quick start](#english-quick-start)
+Stellar Tide 可在本地求解数字华容道，提供 5.5 主版本、5.4 兼容版本及独立的 5.5 推理权重包。可由 [S.T Puzzle Solver](https://github.com/TTclubRmat/ST-Puzzle-Solver) 或其他 USPI 客户端驱动，不需要联网。
+
+[下载引擎和权重](https://github.com/TTclubRmat/Stellar-Tide-Engine/releases/tag/v5.5.0) · [算法说明](https://github.com/TTclubRmat/Stellar-Tide-Engine/blob/main/docs/algorithms.md) · [权重与文件格式](https://github.com/TTclubRmat/Stellar-Tide-Engine/blob/main/weights/README.md)
 
 ## 运行
 
 Windows 10/11 x64，处理器须支持 AVX2。使用 GPU 时需要支持 Direct3D 功能级别 11.0 的显卡。两款引擎均包含可独立运行的 CPU 方案，无需安装 Python、CUDA 或 .NET。
 
 1. 解压所需的引擎包，保留 EXE 同目录的 `Models` 和 `slide4.db`。
-2. 在支持 USPI 的 GUI 中选择 `Engines/5.5/Stellar Tide Engine 5.5.exe`。引擎通过标准输入输出通信，单独启动时等待请求。
+2. 在支持 USPI 的 GUI 中选择 `Engines/5.5/Stellar Tide Engine 5.5.exe` 或 `Engines/5.4/Stellar Tide Engine 5.4.exe`。引擎通过标准输入输出通信，单独启动时等待请求。
 3. 如需另装权重，解压权重包，使用 5.5 引擎的模型导入功能载入 `.stmodel`。常规引擎包已内置对应权重。
 
 | 棋盘 | 方法 | 结果 |
@@ -24,7 +26,7 @@ Windows 10/11 x64，处理器须支持 AVX2。使用 GPU 时需要支持 Direct3
 
 ## 第一组请求
 
-在解压目录的 PowerShell 执行下列命令。每行输入一个 JSON 对象。响应可包含 `progress` 通知，最终结果按 `id` 匹配。
+在 5.5 引擎包解压目录的 PowerShell 执行下列命令。每行输入一个 JSON 对象。响应可包含 `progress` 通知，最终结果按 `id` 匹配。
 
 ```powershell
 @(
@@ -56,10 +58,6 @@ python package.py
 
 ## 许可与范围
 
-- 引擎程序、算法、计算着色器及构建脚本按 [AGPL-3.0-only](LICENSE) 发布。
-- 内置权重与推理查找表按 [Apache-2.0](weights/LICENSE) 发布。第三方 JSON 组件保留原 MIT 许可，详见 [NOTICE](NOTICE.md)。
+- 引擎程序、算法、计算着色器及构建脚本按 [AGPL-3.0-only](https://github.com/TTclubRmat/Stellar-Tide-Engine/blob/v5.5.0/LICENSE) 发布。
+- 内置权重与推理查找表按 [Apache-2.0](https://github.com/TTclubRmat/Stellar-Tide-Engine/blob/v5.5.0/weights/LICENSE) 发布。第三方 JSON 组件保留原 MIT 许可，详见 [NOTICE](NOTICE.md)。
 - 本仓库对应 Windows USPI 桌面引擎。未包含网站后端、其他实验版本、训练源码、训练样本生成工具、数据集或训练状态。
-
-## English quick start
-
-Download the [Windows binaries](https://github.com/TTclubRmat/Stellar-Tide-Engine/releases/tag/v5.5.0) or run `pwsh -File ./build.ps1` with VS 2022 C++ tools and the Windows SDK. Select the executable from a USPI client. The engine supports square boards from 3×3 through 10×10. Directions describe the blank. A returned solution is certified shortest only when the proven lower bound equals the validated path length. Both CPU and optional D3D11 acceleration are local. The runtime and model weights have separate licenses.

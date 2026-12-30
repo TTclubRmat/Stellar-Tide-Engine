@@ -1,5 +1,7 @@
 # 求解过程
 
+**简体中文** · [English](algorithms.en.md)
+
 以一次 `solve` 请求为例。引擎接口在 [uspi.h](../src/uspi.h)，并行候选调度在 [main.cpp](../src/main.cpp)。
 
 ## 从棋盘到上下界

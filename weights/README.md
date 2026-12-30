@@ -1,20 +1,26 @@
-# Stellar Tide inference weights
+# Stellar Tide 推理权重
 
-**License: Apache-2.0** · Copyright © 2026 TTclubRmat and contributors.
+**简体中文** · [English](README.en.md)
 
-These are the numerical weights and lookup tables used by Stellar Tide Engine for Windows. The 5.5 release is the primary model. The source repository also contains the 5.4 compatibility model for older clients. The 5.5 standalone weights archive contains one importable `.stmodel` file.
+[下载 5.5 权重包](https://github.com/TTclubRmat/Stellar-Tide-Engine/releases/download/v5.5.0/Stellar-Tide-5.5-weights.zip) · [文件校验值](https://github.com/TTclubRmat/Stellar-Tide-Engine/blob/v5.5.0/weights/SHA256SUMS) · [引擎使用说明](https://github.com/TTclubRmat/Stellar-Tide-Engine)
 
-| ID | Layout | Files | Use |
+[Apache-2.0](LICENSE) · 版权所有 © 2026 TTclubRmat 及贡献者
+
+这里存放 Windows 版 Stellar Tide Engine 使用的数值权重和查找表。5.5 是当前主版本，源码仓库也保留了与 5.4 引擎匹配的权重。单独下载的 5.5 权重包含一个可导入的 `.stmodel` 文件。
+
+| 模型 ID | 格式版本 | 文件数 | 用途 |
 |---|---|---:|---|
-| v5_5_001 | 5.5 | 28 | 5×5 to 10×10, including the wide and fresh 6×6 components |
-| v5_4_001 | 5.4 | 18 | 5×5 to 10×10 compatibility |
+| v5_5_001 | 5.5 | 28 | 5×5 至 10×10，包含 6×6 的 wide 和 fresh 组件 |
+| v5_4_001 | 5.4 | 18 | 5×5 至 10×10，供 5.4 使用 |
 
-The engine selects the relevant submodels for each size and device. The `cpu` directory is the historical name of the packed layout. Both CPU inference and D3D11 compute read it. The 3×3 and 4×4 solvers do not need learned estimates.
+引擎按棋盘尺寸和设备选择子模型。`cpu` 是沿用的目录名，CPU 推理和 Direct3D 11 计算使用同一组文件。3×3 与 4×4 的精确算法无需神经网络估值。
 
-## Format
+## 文件格式
 
-Raw files hold little-endian 32-bit floating-point values. A model consists of the complete set listed for its ID in `weights/SHA256SUMS`. The `.inv` files supply paired inverse-view parameters and the `.lut` files contain size-specific inference lookup tables. Keep all companion files together.
+原始文件按小端顺序存放 32 位浮点数。每个模型需要 `weights/SHA256SUMS` 中相应 ID 下的全部文件。`.inv` 文件包含反向视图的配套参数，`.lut` 文件包含对应尺寸的推理查找表。请保留全部配套文件。
 
-The importable package starts with eight ASCII bytes `STPM0001`, then one **binary** byte with decimal value 55 or 54, followed by the raw sections in ascending ASCII filename order. No paths or executable objects are stored. Exact file names and byte counts are defined by [layout()](https://github.com/TTclubRmat/Stellar-Tide-Engine/blob/v5.5.0/src/model.h). The loader checks the version, lengths, numerical ranges and end of file. Use the engine's `model.export` and `model.import` methods for interchange.
+可导入的权重包以 8 个 ASCII 字节 `STPM0001` 开头，紧接着是 **1 个二进制字节**，其十进制值为 55 或 54。后续各段按原始文件名的 ASCII 升序排列，仅包含数值数据。[layout()](https://github.com/TTclubRmat/Stellar-Tide-Engine/blob/v5.5.0/src/model.h) 定义了每个文件的名称与字节数。加载时引擎检查版本、长度、数值范围及文件结尾。可通过 `model.export` 和 `model.import` 交换权重包。
 
-These formats are specific to Stellar Tide. USPI places no architecture constraint on other engines. Neural guidance is heuristic and can produce longer solutions than the true minimum. This distribution contains no optimizer state, training datasets, data generators or training programs.
+## 适用范围
+
+这些格式仅供 Stellar Tide 使用。USPI 允许其他引擎自行选择模型架构。神经网络用于引导搜索，所得路径可能长于最短路径。发行内容不含优化器状态、训练数据集、样本生成器和训练程序。

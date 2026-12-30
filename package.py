@@ -28,7 +28,7 @@ for minor in (5, 4):
     model = f"v5_{minor}_001"
     directory = root / "out" / "Engines" / version
     binary = directory / f"Stellar Tide Engine {version}.exe"
-    names = [binary.name, "slide4.db", "README.md", "NOTICE.md", "licenses/AGPL-3.0-only.txt",
+    names = [binary.name, "slide4.db", "README.md", "README.en.md", "NOTICE.md", "licenses/AGPL-3.0-only.txt",
              "licenses/Apache-2.0.txt", "licenses/nlohmann-json-MIT.txt"]
     for line in (root / "weights/SHA256SUMS").read_text().splitlines():
         digest, path = line.split("  ")
@@ -38,7 +38,7 @@ for minor in (5, 4):
         if sha256((directory / entry).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Unexpected weight {path}")
         names.append(entry)
-    assert len(names) == (35 if minor == 5 else 25)
+    assert len(names) == (36 if minor == 5 else 26)
     archive(f"Stellar-Tide-Engine-{version}-win-x64.zip",
             {f"Engines/{version}/{name}": directory / name for name in names})
     if minor == 5:
@@ -52,7 +52,8 @@ for minor in (5, 4):
             data = subprocess.check_output([binary], input=messages, encoding="utf-8", timeout=45)
             assert json.loads(data.splitlines()[-1])["result"]["saved"]
             archive("Stellar-Tide-5.5-weights.zip", {dest.name: dest, "LICENSE": root / "weights/LICENSE",
-                                                   "README.md": root / "weights/README.md"})
+                                                   "README.md": root / "weights/README.md",
+                                                   "README.en.md": root / "weights/README.en.md"})
 checks = "".join(f"{sha256(f.read_bytes()).hexdigest()}  {f.name}\n" for f in assets)
 (dist / "SHA256SUMS").write_bytes(checks.encode("ascii"))
 print(checks)
